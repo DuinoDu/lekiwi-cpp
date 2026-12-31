@@ -1,0 +1,48 @@
+# ---- CMake / C++ build outputs ----
+build/
+build-*/
+build-test-tmp/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+CTestTestfile.cmake
+DartConfiguration.tcl
+Testing/
+compile_commands.json
+*.o
+*.obj
+*.a
+*.so
+*.so.*
+*.dylib
+*.dll
+*.exe
+*.dSYM/
+
+# ---- Cross-compile package (rebuilt via tools/build_pi.sh) ----
+build-pi/
+
+# ---- Downloaded toolchains (Zig etc., re-download per README) ----
+tools/toolchains/
+downloads/
+
+# ---- Board test artifacts ----
+pi_console_screenshot.png
+pi_console_dom.html
+
+# ---- Runtime machine-specific state ----
+urdf_calibration.json
+urdf_calibration.json.tmp
+
+# ---- Python cache ----
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# ---- OS / editor ----
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo

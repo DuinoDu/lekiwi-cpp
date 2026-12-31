@@ -1,0 +1,7 @@
+# WCH CH343 (1a86:55d3 / 55d4) and CH340 (1a86:7523) USB-serial adapters used by LeKiwi.
+# Creates /dev/lekiwi symlink whether kernel binds cdc_acm (ttyACM*) or ch34x (ttyUSB*).
+SUBSYSTEM=="tty", ATTRS{idVendor}=="1a86", ATTRS{idProduct}=="55d3", GROUP="dialout", MODE="0660", SYMLINK+="lekiwi"
+SUBSYSTEM=="tty", ATTRS{idVendor}=="1a86", ATTRS{idProduct}=="55d4", GROUP="dialout", MODE="0660", SYMLINK+="lekiwi"
+SUBSYSTEM=="tty", ATTRS{idVendor}=="1a86", ATTRS{idProduct}=="7523", GROUP="dialout", MODE="0660", SYMLINK+="lekiwi"
+# Generic fallback for any other WCH single-port adapter connected to the Pi.
+SUBSYSTEM=="tty", ATTRS{idVendor}=="1a86", GROUP="dialout", MODE="0660", SYMLINK+="lekiwi"

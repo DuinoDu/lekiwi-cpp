@@ -1,0 +1,19 @@
+[Unit]
+Description=LeKiwi C++ Robot Console (arm IK, base, gripper, calib)
+After=network.target
+Wants=network.target
+
+[Service]
+Type=simple
+User=root
+Group=dialout
+Environment=LEKIWI_PORT=/dev/lekiwi
+ExecStartPre=/bin/sh -c 'for i in $(seq 1 30); do [ -e /dev/lekiwi ] && exit 0; sleep 0.5; done; exit 0'
+ExecStart=/opt/lekiwi/lekiwi-server --port /dev/lekiwi --host 0.0.0.0 --http-port 8080 --www-dir /opt/lekiwi/www --config-dir /opt/lekiwi
+Restart=always
+RestartSec=3
+MemoryMax=256M
+LimitNOFILE=4096
+
+[Install]
+WantedBy=multi-user.target
